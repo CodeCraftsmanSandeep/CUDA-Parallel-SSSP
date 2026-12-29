@@ -1,48 +1,15 @@
+#include "sssp/cuda_check.hpp"
+#include "sssp/timer.hpp"
+#include "sssp/types.hpp"
+
+#include <climits>
 #include <stdio.h>
-#include <cuda.h>
-#include <vector>
+#include <stdlib.h>
 #include <thrust/device_vector.h>
+#include <thrust/iterator/zip_iterator.h>
 #include <thrust/sort.h>
 #include <thrust/tuple.h>
-#include <thrust/iterator/zip_iterator.h>
-
-double rtClock();
-
-#ifndef Edge_D
-#define Edge_D
-struct Edge{
-    int u, v;
-    long long int w;
-};
-#endif 
-
-#ifndef Queries_D
-#define Queries_D
-struct Queries
-{
-    char command;
-    int n;
-    union
-    {
-        int* verticesToKnow;
-        Edge* edgesToAdd;
-    } data;
-};
-#endif
-
-struct EdgeNode 
-{
-    int v;
-    long long int w;
-
-    EdgeNode (int v, int w): v(v), w(w) {}
-};
-
-double findMean(const std::vector <double> times);
-
-double findMedian(std::vector <double> times);
-
-double findStandardDeviation(const std::vector<double> times);
+#include <vector>
 
 constexpr unsigned int NUM_RUNS = 11;
 

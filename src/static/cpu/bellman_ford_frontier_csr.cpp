@@ -1,28 +1,11 @@
+#include "sssp/stats.hpp"
+#include "sssp/timer.hpp"
+#include "sssp/types.hpp"
+
+#include <climits>
 #include <stdio.h>
-#include <cuda.h>
+#include <stdlib.h>
 #include <vector>
-
-double rtClock();
-
-#ifndef Edge_D
-#define Edge_D
-struct Edge{
-    int u, v;
-    long long int w;
-};
-#endif 
-
-struct EdgeNode 
-{
-    int v;
-    long long int w;
-};
-
-double findMean(const std::vector <double> times);
-
-double findMedian(std::vector <double> times);
-
-double findStandardDeviation(const std::vector<double> times);
 
 constexpr unsigned int NUM_RUNS = 11;
 

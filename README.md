@@ -46,9 +46,9 @@ Each static binary runs the selected solver 11 times, then prints mean, median, 
 flowchart TD
     INIT["dist[source] = 0<br/>dist[v] = INF"] --> RELAX["Relax outgoing edges"]
     RELAX --> CHANGED{"Any distance improved?"}
-    CHANGED -->|yes, and iterations < |V|| RELAX
+    CHANGED -->|"yes, iterations remain"| RELAX
     CHANGED -->|no| DONE["Write distances"]
-    CHANGED -->|yes after |V| iterations| NEG["Negative cycle detected"]
+    CHANGED -->|"yes after n iterations"| NEG["Negative cycle detected"]
 ```
 
 Frontier variants keep two flag arrays. Only vertices whose distance changed in the previous round are allowed to relax outgoing edges. CSR variants store the graph as `rowPtr`, `colInd`, and `weights` so a vertex can walk its adjacency list without scanning the full edge list.

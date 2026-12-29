@@ -1,0 +1,24 @@
+# Build
+bin/
+*.o
+*.obj
+*.out
+*.exe
+
+# CUDA
+*.i
+*.ii
+*.gpu
+*.ptx
+*.cubin
+*.fatbin
+
+# Release packages
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
